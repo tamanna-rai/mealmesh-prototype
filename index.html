@@ -21,7 +21,7 @@
       background: white;
       border-radius: 24px;
       padding: 40px 32px;
-      max-width: 420px;
+      max-width: 440px;
       width: 100%;
       box-shadow: 0 8px 30px rgba(255,107,53,0.12);
       text-align: center;
@@ -35,7 +35,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    p { color: #6B5E54; font-weight: 600; margin: 0 0 28px; line-height: 1.5; }
+    p { color: #6B5E54; font-weight: 600; margin: 0 0 20px; line-height: 1.5; font-size: 15px; }
     a.btn {
       display: block;
       padding: 16px 20px;
@@ -57,17 +57,35 @@
       color: #C44D00;
       border: 2px solid #FFD4A8;
     }
-    .note { font-size: 12px; color: #B0A090; margin-top: 20px; font-weight: 600; }
+    .steps {
+      text-align: left;
+      background: #FFF8F0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 20px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5C5C5C;
+      line-height: 1.6;
+    }
+    .steps strong { color: #1F1A17; }
+    .note { font-size: 12px; color: #B0A090; margin-top: 8px; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="card">
     <div style="font-size:48px;margin-bottom:12px">🍜</div>
     <h1>MealMesh</h1>
-    <p>Interactive prototype for Food for Thought 2.0 — Preference Bridge + Dietary Guard</p>
+    <p>Interactive prototype for Food for Thought 2.0</p>
     <a class="btn primary" href="fun.html">Open Fun Prototype →</a>
-    <a class="btn secondary" href="classic.html">Open Classic Prototype →</a>
-    <p class="note">Upload <code>fun.html</code> and <code>classic.html</code> to this repo if links 404.<br>Then enable GitHub Pages (Settings → Pages → main / root).</p>
+    <div class="steps">
+      <strong>To finish setup (60 seconds):</strong><br>
+      1. Download the zip from the chat<br>
+      2. On this repo, click <strong>Add file → Upload files</strong><br>
+      3. Drag in <code>fun.css</code>, <code>fun.js</code>, <code>classic.html</code><br>
+      4. Settings → Pages → Deploy from <strong>main</strong> / root → Save
+    </div>
+    <p class="note">Repo: github.com/tamanna-rai/mealmesh-prototype</p>
   </div>
 </body>
 </html>
