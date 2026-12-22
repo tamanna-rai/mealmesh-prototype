@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMesh 🍜 — Let's eat smarter</title>
+  <link rel="stylesheet" href="fun.css">
+</head>
+<body>
+
+  <div class="bg-foods" id="bgFoods"></div>
+
+  <div class="header">
+    <div class="logo">MealMesh <span>🍜</span></div>
+    <div class="progress-pills" id="pills">
+      <div class="pill on" data-s="1"></div>
+      <div class="pill" data-s="2"></div>
+      <div class="pill" data-s="3"></div>
+      <div class="pill" data-s="4"></div>
+      <div class="pill" data-s="5"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- S1: Situation -->
+    <div class="screen show" id="s1">
+      <span class="emoji-title">📍</span>
+      <h1>Where's the food happening?</h1>
+      <p class="sub">Pick your vibe — we'll handle the rest.</p>
+
+      <div class="choice-grid" id="sitGrid">
+        <div class="choice" data-v="campus" onclick="pick(this,'situation')">
+          <span class="ci">🎓</span>
+          <div class="cl">Campus</div>
+          <div class="ch">Hostel & lectures</div>
+        </div>
+        <div class="choice" data-v="office" onclick="pick(this,'situation')">
+          <span class="ci">💼</span>
+          <div class="cl">Office</div>
+          <div class="ch">Desk lunch mode</div>
+        </div>
+        <div class="choice" data-v="home" onclick="pick(this,'situation')">
+          <span class="ci">🏠</span>
+          <div class="cl">Home</div>
+          <div class="ch">Couch & comfort</div>
+        </div>
+        <div class="choice" data-v="event" onclick="pick(this,'situation')">
+          <span class="ci">🎉</span>
+          <div class="cl">Hangout</div>
+          <div class="ch">Friends & vibes</div>
+        </div>
+        <div class="choice" data-v="travel" onclick="pick(this,'situation')">
+          <span class="ci">🧳</span>
+          <div class="cl">On the go</div>
+          <div class="ch">Travel fuel</div>
+        </div>
+        <div class="choice" data-v="date" onclick="pick(this,'situation')">
+          <span class="ci">💕</span>
+          <div class="cl">Date night</div>
+          <div class="ch">Keep it special</div>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button class="btn btn-go" id="go1" disabled onclick="next(2)">Let's go →</button>
+      </div>
+    </div>
+
+    <!-- S2: People -->
+    <div class="screen" id="s2">
+      <span class="emoji-title">👥</span>
+      <h1>Who's at the table?</h1>
+      <p class="sub">Add the crew. Tap tags to set preferences — Preference Bridge does the matching.</p>
+
+      <div id="crew"></div>
+      <button class="add-person" onclick="addHuman()">+ Add a hungry human</button>
+
+      <div class="btns">
+        <button class="btn btn-back" onclick="next(1)">←</button>
+        <button class="btn btn-go" onclick="next(3)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- S3: Experience -->
+    <div class="screen" id="s3">
+      <span class="emoji-title">🎯</span>
+      <h1>How do you want it?</h1>
+      <p class="sub">Delivery, dine-out, groceries — or surprise us.</p>
+
+      <div class="exp-row" id="expRow">
+        <button class="exp-pill on" data-v="delivery" onclick="pickExp(this)">🛵 Delivery</button>
+        <button class="exp-pill" data-v="dinein" onclick="pickExp(this)">🍽️ Dine-in</button>
+        <button class="exp-pill" data-v="grocery" onclick="pickExp(this)">🛒 Groceries</button>
+        <button class="exp-pill" data-v="open" onclick="pickExp(this)">🎲 Surprise me</button>
+      </div>
+
+      <div class="chip-label">How hungry are we? (time)</div>
+      <div class="time-row" id="timeRow">
+        <div class="time-card on" data-v="30" onclick="pickTime(this)">
+          <span class="ti">⚡</span>ASAP
+        </div>
+        <div class="time-card" data-v="60" onclick="pickTime(this)">
+          <span class="ti">🕐</span>Soon-ish
+        </div>
+        <div class="time-card" data-v="90" onclick="pickTime(this)">
+          <span class="ti">😌</span>Chill
+        </div>
+      </div>
+
+      <div class="btns">
+        <button class="btn btn-back" onclick="next(2)">←</button>
+        <button class="btn btn-go" onclick="findFood()">Find my food 🔍</button>
+      </div>
+    </div>
+
+    <!-- S4: Finding (brief) + Results -->
+    <div class="screen" id="s4">
+      <div id="findingView" class="finding">
+        <div class="spinner">🍜</div>
+        <p id="findMsg">Asking the food gods…</p>
+      </div>
+      <div id="resultsView" style="display:none;">
+        <span class="emoji-title">✨</span>
+        <h1>Here's the plan</h1>
+        <p class="sub">Preference Bridge worked its magic.</p>
+        <div class="vibes-bar" id="vibes"></div>
+        <div id="bridgeTip" class="bridge-tip" style="display:none;">
+          <span class="bi">🧩</span>
+          <div id="bridgeTipText"></div>
+        </div>
+        <div id="matches"></div>
+        <div class="btns">
+          <button class="btn btn-back" onclick="next(3)">←</button>
+          <button class="btn btn-go" id="confirmBtn" onclick="celebrate()">This one! 🎉</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5: Celebrate -->
+    <div class="screen" id="s5">
+      <div class="celeb">
+        <span class="celeb-emoji" id="celebEmoji">🥳</span>
+        <h2>You're all set!</h2>
+        <p id="celebText">Handing you off to the right place…</p>
+        <button class="handoff-btn" id="handoffBtn" onclick="fakeOpen()">Open in Swiggy Food →</button>
+      </div>
+      <div class="btns">
+        <button class="btn btn-back" onclick="next(4)">← Back</button>
+        <button class="btn btn-go" onclick="restart()">Start over 🔄</button>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      MealMesh Fun Prototype · Preference Bridge + Dietary Guard<br>
+      Simulated food magic — not live Swiggy data
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="fun.js"></script>
+</body>
+</html>
