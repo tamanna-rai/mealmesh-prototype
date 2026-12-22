@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMesh Prototype</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap');
+    body {
+      font-family: Nunito, system-ui, sans-serif;
+      background: #FFF8F0;
+      color: #1F1A17;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 32px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 8px 30px rgba(255,107,53,0.12);
+      text-align: center;
+      border: 3px solid #F0E6DC;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      background: linear-gradient(135deg, #FF6B35, #FF9F1C);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p { color: #6B5E54; font-weight: 600; margin: 0 0 28px; line-height: 1.5; }
+    a.btn {
+      display: block;
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: transform 0.15s;
+    }
+    a.btn:hover { transform: translateY(-2px); }
+    a.primary {
+      background: linear-gradient(135deg, #FF6B35, #FF9F1C);
+      color: white;
+      box-shadow: 0 6px 20px rgba(255,107,53,0.35);
+    }
+    a.secondary {
+      background: #FFF5EE;
+      color: #C44D00;
+      border: 2px solid #FFD4A8;
+    }
+    .note { font-size: 12px; color: #B0A090; margin-top: 20px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size:48px;margin-bottom:12px">🍜</div>
+    <h1>MealMesh</h1>
+    <p>Interactive prototype for Food for Thought 2.0 — Preference Bridge + Dietary Guard</p>
+    <a class="btn primary" href="fun.html">Open Fun Prototype →</a>
+    <a class="btn secondary" href="classic.html">Open Classic Prototype →</a>
+    <p class="note">Upload <code>fun.html</code> and <code>classic.html</code> to this repo if links 404.<br>Then enable GitHub Pages (Settings → Pages → main / root).</p>
+  </div>
+</body>
+</html>
